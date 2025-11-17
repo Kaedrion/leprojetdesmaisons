@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le projet des maisons citoyennes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4e8d0 0%, #e8d5b7 50%, #f4e8d0 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'IM Fell English', serif;
+            color: #2d2416;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(77, 54, 34, 0.02) 2px, rgba(77, 54, 34, 0.02) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .parchemin {
+            background: linear-gradient(to bottom, #f4e8d0 0%, #e8d5b7 50%, #f4e8d0 100%);
+            border: 3px solid #4d3622;
+            border-radius: 8px;
+            padding: 60px 50px;
+            box-shadow: 
+                0 0 0 1px #8b6f47,
+                0 0 0 8px #e8d5b7,
+                0 0 0 10px #4d3622,
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 0 100px rgba(139, 111, 71, 0.1);
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 111, 71, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 111, 71, 0.03) 0%, transparent 50%);
+        }
+
+        .parchemin::before,
+        .parchemin::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            left: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(77, 54, 34, 0.1) 10px,
+                rgba(77, 54, 34, 0.1) 11px
+            );
+        }
+
+        .parchemin::before {
+            top: 0;
+        }
+
+        .parchemin::after {
+            bottom: 0;
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #4d3622;
+        }
+
+        .corner-decoration.top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px double #4d3622;
+        }
+
+        h1 {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 3em;
+            color: #1a1510;
+            text-shadow: 2px 2px 0 rgba(139, 111, 71, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            color: #4d3622;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .initial {
+            float: left;
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 5em;
+            line-height: 0.8;
+            margin: 10px 15px 0 0;
+            color: #4d3622;
+            border: 3px solid #4d3622;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f4e8d0 0%, #e8d5b7 100%);
+            box-shadow: inset 0 0 20px rgba(139, 111, 71, 0.2);
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+            color: #2d2416;
+        }
+
+        .section {
+            margin: 40px 0;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: #1a1510;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4d3622;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.5em;
+            color: #4d3622;
+        }
+
+        .seal {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px double #4d3622;
+        }
+
+        .seal-circle {
+            display: inline-block;
+            width: 120px;
+            height: 120px;
+            border: 4px solid #4d3622;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b6f47 0%, #4d3622 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 2.5em;
+            color: #f4e8d0;
+            box-shadow: 
+                0 5px 20px rgba(0, 0, 0, 0.4),
+                inset 0 0 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .seal-circle::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid #f4e8d0;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .signature {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 1.3em;
+            margin-top: 20px;
+            color: #4d3622;
+        }
+
+        @media (max-width: 768px) {
+            .parchemin {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .initial {
+                font-size: 3.5em;
+                padding: 10px 15px;
+            }
+
+            .corner-decoration {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="parchemin">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <header class="header">
+                <h1>Le projet des maisons citoyennes</h1>
+                <p class="subtitle">Conception et réalisation d'un projet par les élèves de chaque maison</p>
+            </header>
+
+            <article>
+                <p>
+                    <span class="initial">L</span>es objectifs sont nombreux derrière la réalisation d'un projet complet par les élèves. La démarche a une dimension concrète et citoyenne. C'est propice à favoriser l’engagement des élèves en les rendant acteurs dans toutes les étapes du projet et à encourager la créativité et l’initiative personnelle au service d’une action concrète. Ils vont pouvoir développer leur capacité à réfléchir, à concevoir, à organiser,  à budgétiser et à réaliser un projet collectif. C'est un cadre qui sensibilise aux valeurs de citoyenneté, de solidarité, et de respect de l’environnement ou du vivre-ensemble.
+                </p>
+
+                <div class="divider">❖ ✦ ❖</div>
+
+                <section class="section">
+                    <h2>Etape 1 : réflexion et préparation du projet</h2>
+                    <p>
+                        <h3>1. Choix du thème et de l'idée</h3>
+            <ul>
+                <li>Réfléchissez en groupe à un projet qui vous tient à cœur et qui a du sens pour vous et pour l'établissement.</li>
+                <li>Le projet doit porter sur la citoyenneté, l'engagement, l'expression collective, un temps fort ou une action concrète.</li>
+                <li>Pensez à des exemples concrêts comme un mur d'expression libre, un livre de présentation du collège, une journée temps fort, un événement de partage, une action, etc.</li>
+            </ul>
+                    <p>
+                        <h3>2. Définition des objectifs</h3>
+            <ul>
+                <li>Discutez des raisons pour lesquelles vous voulez réaliser ce projet.</li>
+                <li>Que souhaitez-vous apporter à votre collège, à vos camarades, ou à votre communauté ?</li>
+                <li>Formulez au moins trois objectifs concrets et clairs pour votre projet.</li>
+            </ul>
+                    <p>
+                         <h3>3. Identification des besoins</h3>
+            <ul>
+                <li>Listez tout ce dont vous aurez besoin pour réaliser votre projet (matériel, espaces, aides, compétences).</li>
+                <li>Pensez aux personnes à contacter : enseignants, personnels de l'établissement, associations, partenaires extérieurs.</li>
+            </ul>
+                    <p>
+                         <h3>4. Répartition des tâches</h3>
+            <ul>
+                <li>Organisez votre groupe : qui s'occupe de quoi ? (recherche, prise de contact, budget, communication...)</li>
+                <li>Chacun doit avoir un rôle précis et participer activement.</li>
+            </ul>
+                    <p>
+                         <h3>5. Préparation d'un premier plan</h3>
+            <ul>
+                <li>Rédigez un résumé du projet avec vos objectifs, besoins, premières idées sur la réalisation.</li>
+                <li>Notez les premiers contacts que vous envisagez de prendre et les questions à poser.</li>
+            </ul>
+                    <p>
+                         <h3>6. Respect et écoute</h3>
+            <ul>
+                <li>Écoutez les idées de chacun avec respect.</li>
+                <li>Cherchez des solutions communes, favorisez l'échange et le débat constructif.</li>
+            </ul>
+                    <p>
+                        <h3>7. Prise de notes</h3>
+            <ul>
+                <li>Partagez toutes vos idées, décisions et questions avec vos directeurs de maison : des feuilles de papier qu'ils rassembleront ou un cahier que vous avez pour votre maison et qui contiendra toutes vos décisions et vos productions autour du projet.</li>
+            </ul>
+                    <p>
+                         <h3>8. Validation du projet</h3>
+            <ul>
+                <li>Présentez votre idée à votre directeur de maison référent pour validation avant de passer à l'étape suivante.</li>
+            </ul>
+                                <p>
+                         <h3>9. Préfet : un rôle essentiel</h3>
+            <ul>
+                <li>Les préfêts de votre maison sont responsables des échanges avec le directeur de maison, ils vont lui rapporter les changements, les décisions, les propositions qui sont faites.</li>
+                <li>Ils vont aussi animer, dans la mesure du possible, les temps de réunion que les élèves.</li>
+            </ul>
+                </section>
+
+                <div class="divider">✦ ❧ ✦</div>
+
+                <section class="section">
+                    <h2>Etape 2 : Réalisation du projet</h2>
+                    <p>
+                        Une fois le projet conceptualisé, les étapes prévues, les démarches pensées, vous devriez obtenir l'accord de votre directeur de maison pour mettre en place le projet.
+                     <p>
+                        <h3>Réalisez le projet</h3>
+            <ul>
+                <li>Décidez d'une date et communiquez cette date à votre directeur de maison et à la vie scolaire.</li>
+                <li>Réalisez le projet.</li>
+                <li>Pensez à l'exemple de communication possible que vous ferez à l'issu de ce projet (vidéo, texte, article sur l'ENT, communication externe à l'établissement, affiche, etc.).</li>
+            </ul>
+                </section>
+
+                <div class="divider">❖ ✦ ❖</div>
+
+                <section class="section">
+                    <h2>Etape 3 : Communication</h2>
+                    <p>
+                        Une fois le projet réalisé, il faut communiquer.
+                     <p>
+                        <h3>Préparation du support de communication</h3>
+            <ul>
+                <li>Choisissez en groupe du support que vous imaginez, le plus adapté.</li>
+                <li>Réalisez le support de communication.</li>
+                <li>Partagez-le.</li>
+            </ul>
+                </section>
+            </article>
+
+            <div class="seal">
+                <div class="seal-circle">S</div>
+                <p class="signature">Les directeurs de maison</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
